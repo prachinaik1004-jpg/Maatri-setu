@@ -1,0 +1,28 @@
+# Environment variables - NEVER commit these files
+.env
+.env.local
+.env.production
+
+# API keys and sensitive configuration
+api_keys.txt
+config.local.php
+test_api.php
+*_test.php
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/

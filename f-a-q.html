@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MaatriSetu - FAQ</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    details summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      color: #374151; /* gray-700 */
+      padding: 0.5rem 0;
+    }
+    details summary::after {
+      content: "▼";
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+      color: #ec4899; /* pink-500 */
+    }
+    details[open] summary::after {
+      transform: rotate(-180deg);
+    }
+  </style>
+</head>
+<body class="bg-pink-100 text-gray-800">
+  <!-- Header (kept white) -->
+  <header class="bg-white shadow py-4 mb-6">
+    <div class="container mx-auto flex items-center justify-between px-4">
+      <div class="flex items-center gap-2">
+        <img src="logo.jpeg" alt="MaatriSetu Logo" class="h-10 w-auto" />
+        <span class="text-xl font-bold text-pink-600">MaatriSetu</span>
+      </div>
+      <nav>
+        <ul class="flex gap-6 text-base font-medium">
+          <li><a href="index.php" class="hover:text-pink-600">Home</a></li>
+          <li><a href="community.php" class="hover:text-pink-600">Community</a></li>
+          <li><a href="guidance.php" class="hover:text-pink-600">Guidance</a></li>
+          <li><a href="schemes.html" class="hover:text-pink-600">Schemes</a></li>
+          <li><a href="reminders.php" class="hover:text-pink-600">Reminders</a></li>
+          <li><a href="f-a-q.html" class="hover:text-pink-600">FAQ</a></li>
+          <li><a href="login.html" class="hover:text-pink-600">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- FAQ Content -->
+  <main class="max-w-3xl mx-auto p-6 bg-white shadow rounded-xl mb-8">
+    <h2 class="text-2xl font-semibold mb-6 text-pink-600 text-center">Frequently Asked Questions (FAQ)</h2>
+
+    <section class="mb-4">
+      <details>
+        <summary>What services does this maternal health app provide?</summary>
+        <p class="text-gray-600 mt-2">This app offers registration, personal health tracking, reminders for antenatal care visits, and information about government schemes.</p>
+      </details>
+    </section>
+
+    <section class="mb-4">
+      <details>
+        <summary>How do I register on the app?</summary>
+        <p class="text-gray-600 mt-2">You can register by entering your mobile number and setting a password on the registration page.</p>
+      </details>
+    </section>
+
+    <section class="mb-4">
+      <details>
+        <summary>When will I start receiving reminders?</summary>
+        <p class="text-gray-600 mt-2">Reminders start after you complete your registration and fill out your personal health details.</p>
+      </details>
+    </section>
+
+    <section class="mb-4">
+      <details>
+        <summary>Can I update my personal information later?</summary>
+        <p class="text-gray-600 mt-2">Yes, you can update personal details anytime via the profile page.</p>
+      </details>
+    </section>
+
+    <section class="mb-4">
+      <details>
+        <summary>Is my information kept confidential?</summary>
+        <p class="text-gray-600 mt-2">Yes, all data is stored securely and used only to provide health services and reminders.</p>
+      </details>
+    </section>
+
+    <section class="mb-4">
+      <details>
+        <summary>What if I have technical issues or questions?</summary>
+        <p class="text-gray-600 mt-2">Contact support via the help section in the app or reach out to your local health worker.</p>
+      </details>
+    </section>
+  </main>
+ <footer class="bg-white text-center py-6">
+  <div class="mb-2 space-x-4">
+    <a href="about.html" class="text-pink-600 hover:underline">About Us</a>
+    <a href="contact.html" class="text-pink-600 hover:underline">Contact Us</a>
+    <a href="#" class="text-pink-600 hover:underline">Privacy Policy</a>
+    <a href="#" class="text-pink-600 hover:underline">Terms of Service</a>
+  </div>
+  <div class="mb-2 text-gray-700">
+    📧 Email: <a href="mailto:support@maatrisetu.org" class="text-pink-600 hover:underline">support@maatrisetu.org</a> |
+    ☎ Phone: <a href="tel:+919876543210" class="text-pink-600 hover:underline">+91-9876543210</a>
+  </div>
+  <div class="mb-2 text-gray-700">
+    Follow us:
+    <a href="#" class="text-pink-600 hover:underline">Facebook</a>
+    <a href="#" class="text-pink-600 hover:underline">Instagram</a>
+    <a href="#" class="text-pink-600 hover:underline">Twitter</a>
+  </div>
+  <p class="text-gray-700">© 2025 MaatriSetu. All Rights Reserved.</p>
+</footer>

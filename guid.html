@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaatriSetu - Guidance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom colors for the theme, based on user input */
+        :root {
+            --pink-main: #f58ec3;
+            --pink-light: #FFC0CB;
+            --purple-main: #383838;
+            --gray-text: #4b5563;
+            --highlight-bg: #d77eb9; /* Using purple-main for active background */
+            --highlight-text: #ffffff; /* White text for contrast */
+            --body-bg: #FAF0F6; /* Very light pink background for the body */
+        }
+        .text-pink-main { color: var(--pink-main); }
+        .bg-pink-light { background-color: var(--pink-light); }
+        .text-purple-main { color: var(--purple-main); }
+        
+        /* Styling for the weekly boxes */
+        .selected-week {
+            background-color: var(--pink-main);
+            color: black;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .unselected-week {
+            background-color: #e5e7eb;
+            color: var(--gray-text);
+        }
+        .weekly-content { 
+            display: none; 
+            /* Added padding for spacing */
+            padding-top: 1rem; 
+        }
+        
+        /* Styling for Trimester Buttons */
+        .trimester-button.active {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .trimester-content {
+            /* Now hidden by default by the initial JS setting */
+            display: none; 
+        }
+
+        /* Styling for the hidden container that holds the weekly buttons and content */
+        #trimester-details-container {
+            display: none; /* This is the key change: hide all content below the buttons initially */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans" style="background-color: var(--body-bg);">
+
+    <!-- Header matching the provided image (lo.png) -->
+ <!-- Header -->
+  <header class="bg-white shadow py-4 mb-6">
+    <div class="container mx-auto flex items-center justify-between px-4">
+      <div class="flex items-center gap-2">
+        <img src="logo.jpeg" alt="MaatriSetu Logo" class="h-10 w-auto" />
+        <span class="text-xl font-bold text-pink-600">MaatriSetu</span>
+      </div>
+      <nav>
+        <ul class="flex gap-6 text-base font-medium">
+          <li><a href="index.php" class="hover:text-pink-600">Home</a></li>
+          <li><a href="community.php" class="hover:text-pink-600">Community</a></li>
+          <li><a href="guidance.php" class="hover:text-pink-600">Guidance</a></li>
+          <li><a href="schemes.html" class="hover:text-pink-600">Schemes</a></li>
+          <li><a href="reminders.php" class="hover:text-pink-600">Reminders</a></li>
+          <li><a href="f-a-q.html" class="hover:text-pink-600">FAQ</a></li>
+          <li><a href="login.html" class="hover:text-pink-600">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+    <!-- Main Content Container with rounded corners and shadow (Background is kept white for contrast) -->
+    <div class="container mx-auto mt-8 p-6 md:p-12 bg-white rounded-lg shadow-lg">
+
+        <!-- Main Title -->
+        <div class="mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-1">Weekly Guidance</h2>
+            <p class="text-lg text-gray-600">Select a trimester to view your personalized journey.</p>
+        </div>
+
+        <!-- Trimester Buttons -->
+        <div class="flex justify-start mb-8 space-x-2 sm:space-x-4">
+            <button id="btn-trimester-1" data-trimester="1" class="trimester-button bg-gray-200 text-gray-600 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 hover:bg-purple-main hover:text-white focus:outline-none">
+                1st Trimester
+            </button>
+            <button id="btn-trimester-2" data-trimester="2" class="trimester-button bg-gray-200 text-gray-600 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 hover:bg-gray-300 focus:outline-none">
+                2nd Trimester
+            </button>
+            <button id="btn-trimester-3" data-trimester="3" class="trimester-button bg-gray-200 text-gray-600 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 hover:bg-gray-300 focus:outline-none">
+                3rd Trimester
+            </button>
+        </div>
+        
+        <!-- ============================================= -->
+        <!-- Trimester Details Container (Hidden on load) -->
+        <!-- ============================================= -->
+        <div id="trimester-details-container">
+
+            <!-- 1st Trimester Content (Weeks 1-12) -->
+            <div id="trimester-content-1" class="trimester-content">
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">First Trimester (Weeks 1-12)</h3>
+
+                <!-- Weekly Boxes -->
+                <div class="flex flex-wrap justify-start gap-4 mb-10" id="weekly-buttons">
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="1">Week 1</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="2">Week 2</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="3">Week 3</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="4">Week 4</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="5">Week 5</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="6">Week 6</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="7">Week 7</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="8">Week 8</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="9">Week 9</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="10">Week 10</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="11">Week 11</button>
+                    <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="12">Week 12</button>
+                </div>
+
+                <!-- Weekly Content Container -->
+                <div id="weekly-content-container">
+
+                    <!-- Week 1 Content -->
+                    <div id="week-1-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 1-2: Preparing for a Miracle</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Welcome to the beginning of your journey! While you aren't technically pregnant yet, your body is getting ready.</p>
+                            <p><strong>Your Body This Week:</strong> You aren't pregnant yet, but your body is preparing to ovulate.</p>
+                            <p><strong>Your Baby's Journey:</strong> Your baby's genetic makeup, including gender and eye color, is already determined at the moment of conception.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Start taking a daily prenatal vitamin with folic acid.</p>
+                            <p><strong>Emotional Check-in:</strong> Find a few minutes each day to relax and think about your health goals for the months ahead.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Focus on a balanced diet with plenty of fruits and vegetables.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid alcohol and smoking, as they can harm the developing baby.</p>
+                            <p><strong>Exercise:</strong> Continue your normal exercise routine unless advised otherwise by your doctor. Light walking is always a good option.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 2 Content -->
+                    <div id="week-2-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 2: The Journey Begins</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> This week, your body is gearing up for ovulation. Fertilization is just around the corner!</p>
+                            <p><strong>Your Body This Week:</strong> Ovulation is a key event this week. Your body releases an egg from the ovary.</p>
+                            <p><strong>Your Baby's Journey:</strong> The egg is ready to be fertilized in the fallopian tube. The journey of the sperm to the egg begins.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Continue your healthy habits, including taking your prenatal vitamin. Get plenty of rest.</p>
+                            <p><strong>Emotional Check-in:</strong> You may not know you're pregnant yet, but your body is preparing for a new life. It's a time of quiet anticipation.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Continue a nutrient-rich diet with a focus on leafy greens and lean proteins.</p>
+                            <p><strong>Foods to Avoid:</strong> It's best to avoid anything with a strong smell that might trigger nausea, which may start in the coming weeks.</p>
+                            <p><strong>Exercise:</strong> Stay active with light exercise like a gentle walk or stretching.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 3 Content -->
+                    <div id="week-3-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 3: The Moment of Conception</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> This week is when fertilization happens! A single sperm unites with your egg in the fallopian tube to create a zygote.</p>
+                            <p><strong>Your Body This Week:</strong> Your body starts producing the pregnancy hormone hCG, which will be detected in a test later.</p>
+                            <p><strong>Your Baby's Journey:</strong> The fertilized egg immediately begins to divide, doubling in size over and over again. It will travel down the fallopian tube to the uterus for implantation.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Keep taking your prenatal vitamins as this is a crucial period for development. Focus on a balanced diet to provide the best possible environment for your growing baby.</p>
+                            <p><strong>Emotional Check-in:</strong> You may not know you are pregnant yet. It's an exciting time, even if you are unaware of the life growing inside you.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat a balanced diet with plenty of iron-rich foods like lentils.</p>
+                            <p><strong>Foods to Avoid:</strong> Steer clear of anything with a strong smell that might trigger nausea.</p>
+                            <p><strong>Exercise:</strong> Stay active with light exercise like a gentle walk.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 4 Content -->
+                    <div id="week-4-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 4: Implantation and Early Symptoms</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby has made it to your uterus! The blastocyst successfully implants itself into the uterine lining. The baby is the **size of a poppy seed**.</p>
+                            <p><strong>Your Body This Week:</strong> Your period is likely due or has been missed. You might start feeling symptoms like tender breasts, fatigue, and a heightened sense of smell.</p>
+                            <p><strong>Your Baby's Journey:</strong> The placenta, which will provide oxygen and nutrients, begins to form.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Drink plenty of water throughout the day to stay hydrated. Try eating small, frequent meals to help manage any nausea.</p>
+                            <p><strong>Emotional Check-in:</strong> Finding out you're pregnant can be a rollercoaster of emotions. It's okay to feel overwhelmed, anxious, or excited. Talk to our chatbot about your feelings. We are here to listen.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Focus on bland foods like rice or toast.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid spicy foods that might worsen heartburn or indigestion.</p>
+                            <p><strong>Exercise:</strong> Continue with light exercise. Avoid high-impact activities.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 5 Content -->
+                    <div id="week-5-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 5: Heartbeat and Brain Development</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby's heart tube forms and begins to beat! This is a major milestone. The baby is the **size of a grain of rice**.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel extremely tired as your body works hard to support the pregnancy. Breast tenderness may be more pronounced.</p>
+                            <p><strong>Your Baby's Journey:</strong> The neural tube, which will become the brain and spinal cord, is developing. The circulatory system begins to form.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Listen to your body and rest when you need it. This is a great time to schedule your first prenatal appointment.</p>
+                            <p><strong>Emotional Check-in:</strong> The reality of pregnancy may start to sink in. Talk to your partner or a loved one about how you are feeling.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat nutrient-rich foods that you can tolerate.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid anything with strong smells that might trigger nausea.</p>
+                            <p><strong>Exercise:</strong> Listen to your body and rest when you need it.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 6 Content -->
+                    <div id="week-6-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 6: Growing Fast and Little Limbs</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby is growing incredibly fast! Little buds that will become the arms and legs are forming. The baby is the **size of a sweet pea**.</p>
+                            <p><strong>Your Body This Week:</strong> Morning sickness may be at its peak. You might notice you need to urinate more often.</p>
+                            <p><strong>Your Baby's Journey:</strong> The heartbeat can often be detected on an ultrasound now. The initial structures for the eyes, ears, and nose are starting to form.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Steer clear of strong smells that might worsen your nausea. Stick to bland, low-fat foods to help with morning sickness.</p>
+                            <p><strong>Emotional Check-in:</strong> It’s normal to feel a bit emotional and moody due to hormonal changes. Connect with other moms in our community forum to share experiences and get support.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Try ginger tea or ginger candies to ease nausea. Stick to bland, low-fat foods.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid greasy or fried foods.</p>
+                            <p><strong>Exercise:</strong> Gentle walks can help with energy and mood.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 7 Content -->
+                    <div id="week-7-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 7: Brain and Organ Development</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby's brain is growing rapidly, and all major organs are in the early stages of development. The baby is the **size of a blueberry**.</p>
+                            <p><strong>Your Body This Week:</strong> Nausea and fatigue may continue to be strong. You might develop aversions to certain foods you used to enjoy.</p>
+                            <p><strong>Your Baby's Journey:</strong> The baby's head is growing faster than the rest of the body. The intestines are developing.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Focus on eating nutrient-rich foods. Gentle walks can help with energy and mood.</p>
+                            <p><strong>Emotional Check-in:</strong> Try to keep a journal of your feelings to process your emotions. Acknowledge a day with less nausea or more energy as a victory.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Stay hydrated with watermelon or cucumbers. Eat nutrient-rich foods.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid highly processed foods and sugary snacks.</p>
+                            <p><strong>Exercise:</strong> Continue with gentle walks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 8 Content -->
+                    <div id="week-8-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 8: Little Limbs and Fingers</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The little arms and legs are getting longer, and webbed fingers and toes are forming. The baby is the **size of a raspberry**.</p>
+                            <p><strong>Your Body This Week:</strong> Your uterus is expanding, but you are not likely showing yet. You might feel bloated or have gas.</p>
+                            <p><strong>Your Baby's Journey:</strong> The baby is moving and twitching, but you won't feel it yet.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Maintain your gentle exercise routine to help with energy and mood. If you haven't yet, now is a great time for your first prenatal appointment.</p>
+                            <p><strong>Emotional Check-in:</strong> Connect with your care circle—your partner, family, and friends. They are your support system. Don't feel guilty about taking time for yourself to rest.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Focus on balanced meals with lean protein.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid raw or undercooked meat, seafood, and eggs, which can carry harmful bacteria.</p>
+                            <p><strong>Exercise:</strong> Gentle exercise like walking can help with energy and mood.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 9 Content -->
+                    <div id="week-9-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 9: Officially a Fetus</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The embryo is now officially a fetus! The most critical part of its development is finished. The baby is the **size of a green olive**.</p>
+                            <p><strong>Your Body This Week:</strong> Your clothes might feel a bit tighter around the waist. You might experience heartburn or indigestion.</p>
+                            <p><strong>Your Baby's Journey:</strong> All major organs have begun to form and will continue to grow and develop.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Eat smaller, more frequent meals to help with indigestion. Add more fiber to your diet with apples, oats, and whole grains to help with constipation.</p>
+                            <p><strong>Emotional Check-in:</strong> It's a good time to start thinking about the future and processing the changes to come. Talk to other moms in our community about their experiences.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Add more fiber to your diet with apples, oats, and whole grains.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid spicy foods.</p>
+                            <p><strong>Exercise:</strong> Avoid heavy lifting as your ligaments are loosening.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 10 Content -->
+                    <div id="week-10-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 10: Features and Reflexes</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby's features are becoming more distinct. They are also starting to develop reflexes. The baby is the **size of a strawberry**.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel a bit less nauseated and have more energy. You might notice your skin looking different or feeling more sensitive.</p>
+                            <p><strong>Your Baby's Journey:</strong> The webbed fingers and toes are now separate. The baby is starting to practice swallowing and kicking, but you won't feel it yet.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Your doctor may be able to hear the baby's heartbeat with a Doppler. Continue drinking plenty of water.</p>
+                            <p><strong>Emotional Check-in:</strong> You may feel a sense of relief as the end of the first trimester approaches. If you are comfortable, you might want to start sharing your happy news with a wider circle of family and friends.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat a variety of fruits and vegetables.</p>
+                            <p><strong>Foods to Avoid:</strong> Limit your intake of caffeine.</p>
+                            <p><strong>Exercise:</strong> Continue with gentle walks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 11 Content -->
+                    <div id="week-11-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 11: Growing and Moving</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby's head is still quite large, but the body is starting to catch up. The baby is the **size of a lime**.</p>
+                            <p><strong>Your Body This Week:</strong> Your energy levels may be returning, and you might feel a bit more like yourself. You may notice your hair becoming thicker and shinier.</p>
+                            <p><strong>Your Baby's Journey:</strong> The genitals are forming, but it's too early to tell the sex on an ultrasound. The bones are beginning to harden.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Keep up with your gentle walks and stretches, if your doctor approves.</p>
+                            <p><strong>Emotional Check-in:</strong> As you share your news, you may feel an outpouring of love and support. It's a great time to start planning and dreaming about your baby's arrival.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat iron-rich foods like lentils and spinach.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid highly processed junk food.</p>
+                            <p><strong>Exercise:</strong> Gentle stretches and prenatal yoga can help ease muscle tension.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 12 Content -->
+                    <div id="week-12-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 12: End of the First Trimester</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Congratulations! You have completed the first trimester, a major milestone! The risk of miscarriage drops significantly after this week. The baby is the **size of a plum**.</p>
+                            <p><strong>Your Body This Week:</strong> Your uterus is now about the size of a grapefruit. You might start to show a small baby bump. Your mood swings may become less frequent.</p>
+                            <p><strong>Your Baby's Journey:</strong> All of the baby's organs, limbs, and muscles are present and will continue to grow and develop. The baby is practicing little movements that you will soon feel.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Gentle exercise can help with sleep and mood. Continue to prioritize rest.</p>
+                            <p><strong>Emotional Check-in:</strong> Take a moment to celebrate this accomplishment. You've made it through the first trimester! Talk to your partner or care circle about your hopes and dreams for the second trimester.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat yogurt and drink milk for calcium, which is essential for your baby's bones.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid anything with added sugars.</p>
+                            <p><strong>Exercise:</strong> Swimming is a great low-impact option that takes the pressure off your joints.</p>
+                        </div>
+                    </div>
+
+                </div> <!-- End of weekly content container -->
+            </div> <!-- End of Trimester 1 Content -->
+
+           <!-- 2nd Trimester Content (Weeks 13-27) -->
+<div id="trimester-content-2" class="trimester-content">
+    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Second Trimester (Weeks 13-27)</h3>
+
+    <!-- Weekly Boxes -->
+    <div class="flex flex-wrap justify-start gap-4 mb-10" id="weekly-buttons-2">
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="13">Week 13</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="14">Week 14</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="15">Week 15</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="16">Week 16</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="17">Week 17</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="18">Week 18</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="19">Week 19</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="20">Week 20</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="21">Week 21</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="22">Week 22</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="23">Week 23</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="24">Week 24</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="25">Week 25</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="26">Week 26</button>
+        <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="27">Week 27</button>
+    </div>
+
+    <!-- Weekly Content Container -->
+    <div id="weekly-content-container-2">
+                <!-- Week 13 Content -->
+                <div id="week-13-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 13: Hello, Second Trimester!</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Welcome to the second trimester! The risk of miscarriage drops significantly, and your baby is fully formed and ready to grow. The baby is the size of a lemon.</p>
+                        <p><strong>Your Body This Week:</strong> You may feel a welcome surge of energy (the "honeymoon phase") and a reduction in morning sickness. Your uterus is moving up into your abdomen.</p>
+                        <p><strong>Your Baby's Journey:</strong> All 20 baby teeth are now fully formed inside the gums. Organs are maturing, and the baby is starting to produce urine.</p>
+                        <p><strong>Health & Wellness Tips:</strong> This is a great time to start light swimming or gentle prenatal yoga. Talk to your doctor about screening tests for the second trimester.</p>
+                        <p><strong>Emotional Check-in:</strong> You may feel a renewed sense of excitement and relief. Embrace this calmer phase to plan and prepare.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Focus on Calcium (yogurt, milk, fortified cereals) for baby's bone development and fiber to maintain regularity.</p>
+                        <p><strong>Foods to Avoid:</strong> Continue avoiding raw fish, unpasteurized products, and excessive caffeine.</p>
+                        <p><strong>Exercise:</strong> Moderate-intensity exercise (walking, swimming) is encouraged.</p>
+                    </div>
+                </div>
+                            <!-- Week 14 Content -->
+                            <div id="week-14-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                                <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 14: Facial Features and Neck</h3>
+                                <div class="space-y-4 text-gray-700">
+                                    <p><strong>The Week in Focus:</strong> Your baby's neck is getting longer, and the facial features are becoming more distinctly human. The baby is the size of a peach.</p>
+                                    <p><strong>Your Body This Week:</strong> Your bump might start showing. You may notice increased appetite.</p>
+                                    <p><strong>Your Baby's Journey:</strong> Fine, soft hair called lanugo begins to cover the baby's body. The liver and spleen are now fully functional.</p>
+                                    <p><strong>Health & Wellness Tips:</strong> Use a stretch mark cream or natural oil to moisturize your belly. Always carry a snack with you due to the increased appetite.</p>
+                                    <p><strong>Emotional Check-in:</strong> You might feel calmer and less moody. Focus on bonding with your partner.</p>
+                                    <hr class="my-4 border-gray-300">
+                                    <p><strong>Foods to Eat:</strong> Protein is crucial now: eggs, chicken, pulses (dals). Iron-rich foods like jaggery and dates are also beneficial.</p>
+                                    <p><strong>Foods to Avoid:</strong> Foods that cause gas or bloating, as your digestion remains slow.</p>
+                                    <p><strong>Exercise:</strong> Pelvic floor exercises (Kegels) are important for supporting the growing uterus.</p>
+                                </div>
+                            </div>
+                                            <!-- Week 15 Content -->
+                <div id="week-15-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 15: Seeing the Light</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> The baby can now sense light! Though their eyes are closed, they can detect bright light outside your belly. The baby is the size of an apple.</p>
+                        <p><strong>Your Body This Week:</strong> Your heart is pumping 20% more blood. You might experience a stuffy nose or nosebleeds (due to increased blood flow).</p>
+                        <p><strong>Your Baby's Journey:</strong> The baby's bones are hardening, especially in the legs. Their taste buds are developing.</p>
+                        <p><strong>Health & Wellness Tips:</strong> If you have a stuffy nose, use a humidifier or saline drops (consult your doctor first). Elevate your feet if you experience swelling.</p>
+                        <p><strong>Emotional Check-in:</strong> You might find yourself thinking more deeply about motherhood and your future role.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Omega-3 Fatty Acids (almonds, walnuts, flaxseeds) for brain development.</p>
+                        <p><strong>Foods to Avoid:</strong> Avoid standing for long periods, which can increase swelling.</p>
+                        <p><strong>Exercise:</strong> Try gentle squats or lunges to strengthen your legs and core.</p>
+                    </div>
+                </div>
+
+                <!-- Week 16 Content -->
+                <div id="week-16-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 16: Hear My Voice!</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby can hear you! The tiny bones in their ears are now fully formed. The baby is the size of an avocado.</p>
+                        <p><strong>Your Body This Week:</strong> You may feel a slight fluttering in your abdomen—this is the first movement, called quickening (often mistaken for gas).</p>
+                        <p><strong>Your Baby's Journey:</strong> The eyes are moving and blinking, even though the lids are fused. They can move all their joints.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Talk, sing, and read to your baby! They can recognize your voice later. Maintain consistent rest.</p>
+                        <p><strong>Emotional Check-in:</strong> Feeling the first movement can be profound. This is a time of deep connection and excitement.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Hydrating foods are key, along with sufficient fluids: fresh juice, fruit, and plenty of water.</p>
+                        <p><strong>Foods to Avoid:</strong> Very sweet or salty foods, as they can lead to dehydration or unnecessary weight gain.</p>
+                        <p><strong>Exercise:</strong> Pay attention to your posture; your growing bump can cause back strain. Practice stretching your lower back.</p>
+                    </div>
+                </div>
+
+                <!-- Week 17 Content -->
+                <div id="week-17-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 17: Padding Up</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is starting to develop fat stores beneath the skin, which will help keep them warm after birth. The baby is the size of a turnip.</p>
+                        <p><strong>Your Body This Week:</strong> You might feel dizzy when you stand up quickly (due to fluctuating blood pressure). Your appetite is likely steady.</p>
+                        <p><strong>Your Baby's Journey:</strong> The placenta is growing rapidly to meet the baby's nutritional needs. The umbilical cord is thickening.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Always move slowly when changing positions (sitting to standing) to avoid dizziness. Ensure you are getting enough iron.</p>
+                        <p><strong>Emotional Check-in:</strong> You may be thinking about baby names or decorating. Enjoy this nesting phase!</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Iron-Rich Foods (spinach, dates, raisins) to support your increased blood volume.</p>
+                        <p><strong>Foods to Avoid:</strong> Foods that inhibit iron absorption, such as high-calcium meals taken at the same time as iron supplements.</p>
+                        <p><strong>Exercise:</strong> Focus on maintaining stamina. If jogging was part of your routine, consider switching to the elliptical or fast walking.</p>
+                    </div>
+                </div>
+
+                <!-- Week 18 Content -->
+                <div id="week-18-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 18: Gender and Sleep Cycles</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is developing distinct sleep/wake cycles, although they aren't synchronized with yours yet. The baby is the size of a bell pepper.</p>
+                        <p><strong>Your Body This Week:</strong> You may have round ligament pain (sharp jabbing pain in the side of your abdomen) as your uterus stretches.</p>
+                        <p><strong>Your Baby's Journey:</strong> The genitalia are now developed enough to be visible during an ultrasound (if they cooperate!).</p>
+                        <p><strong>Health & Wellness Tips:</strong> For round ligament pain, try to avoid sudden movements. Resting on your side can help.</p>
+                        <p><strong>Emotional Check-in:</strong> If you find out the gender, you might feel a stronger sense of connection. If you don't, enjoy the surprise!</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> B Vitamins (whole grains, eggs) are vital for the baby's nerve development.</p>
+                        <p><strong>Foods to Avoid:</strong> Foods high in saturated fat.</p>
+                        <p><strong>Exercise:</strong> Gentle stretching and side stretches can relieve tension from round ligament pain.</p>
+                    </div>
+                </div>
+
+                <!-- Week 19 Content -->
+                <div id="week-19-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 19: Vernix and Sense of Smell</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby's skin starts producing a white, waxy coating called vernix caseosa to protect it from the amniotic fluid. The baby is the size of a mango.</p>
+                        <p><strong>Your Body This Week:</strong> You might notice changes in your skin (darker patches or a dark line down the center of your belly). Backaches may start becoming more common.</p>
+                        <p><strong>Your Baby's Journey:</strong> The sensory parts of the brain are developing, and nerve cells for taste, smell, hearing, and sight are active.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Good posture is key to minimizing backaches. If you have to stand, prop one foot on a low stool periodically.</p>
+                        <p><strong>Emotional Check-in:</strong> It's normal to have vivid dreams now. Share them in your journal or with your partner.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Continue a balanced diet rich in fiber, iron, and calcium.</p>
+                        <p><strong>Foods to Avoid:</strong> Sugary drinks and excessive amounts of junk food.</p>
+                        <p><strong>Exercise:</strong> Consider using a pregnancy support belt during long walks for abdominal and back support.</p>
+                    </div>
+                </div>
+
+                <!-- Week 20 Content -->
+                <div id="week-20-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 20: Halfway There!</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Congratulations, you're halfway through your pregnancy! Your baby is swallowing and practicing breathing movements. The baby is the size of a small coconut.</p>
+                        <p><strong>Your Body This Week:</strong> Your fundus (top of the uterus) is now at the level of your belly button. You can definitely feel the baby moving!</p>
+                        <p><strong>Your Baby's Journey:</strong> Hair is growing on the scalp. Their fingernails and toenails are growing.</p>
+                        <p><strong>Health & Wellness Tips:</strong> You may have your anatomy scan this week, which is exciting! Prepare questions for your doctor.</p>
+                        <p><strong>Emotional Check-in:</strong> This is a major milestone! Take a moment to appreciate your body and this incredible journey.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Vitamin C (citrus, guava) to aid iron absorption and build strong tissue.</p>
+                        <p><strong>Foods to Avoid:</strong> Don't skip meals, even if you feel full quickly. Eat frequent, smaller portions.</p>
+                        <p><strong>Exercise:</strong> Walking on a flat surface or using a stationary bike is excellent.</p>
+                    </div>
+                </div>
+
+                <!-- Week 21 Content -->
+                <div id="week-21-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 21: Getting Coordinated</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is much more coordinated and can touch their face and suck their thumb. The baby is the size of a banana.</p>
+                        <p><strong>Your Body This Week:</strong> You might notice swelling in your feet and ankles. You may be waking up more often at night.</p>
+                        <p><strong>Your Baby's Journey:</strong> Your baby's digestive system is forming meconium (their first poop). They are fully covered in lanugo.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Prop your feet up whenever you can to reduce swelling. Sleep on your side with a pillow between your knees for comfort.</p>
+                        <p><strong>Emotional Check-in:</strong> You may be feeling the baby kick regularly now, which is a wonderful reminder of their presence.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Magnesium (almonds, black beans) can help with muscle cramps, which might start to appear.</p>
+                        <p><strong>Foods to Avoid:</strong> Restrict salt intake to manage swelling.</p>
+                        <p><strong>Exercise:</strong> Water aerobics or swimming is great for relieving pressure on your joints.</p>
+                    </div>
+                </div>
+
+                <!-- Week 22 Content -->
+                <div id="week-22-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 22: Fetal Awareness</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is starting to look proportional and is becoming aware of sounds, especially loud ones. The baby is the size of a papaya.</p>
+                        <p><strong>Your Body This Week:</strong> You might develop minor varicose veins. Your belly button might pop out.</p>
+                        <p><strong>Your Baby's Journey:</strong> Eyebrows and eyelashes are developing. The baby's grip is strong.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Lie on your side and elevate your legs to prevent varicose veins. Wear comfortable, supportive footwear.</p>
+                        <p><strong>Emotional Check-in:</strong> You may feel a deeper sense of nesting. Start organizing baby items.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Folic acid is still essential for the baby's brain and spinal cord, so keep eating leafy greens.</p>
+                        <p><strong>Foods to Avoid:</strong> Don't consume raw sprouts, which can carry bacteria.</p>
+                        <p><strong>Exercise:</strong> Continue light cardio and core work, ensuring you avoid lying flat on your back for extended periods.</p>
+                    </div>
+                </div>
+
+                <!-- Week 23 Content -->
+                <div id="week-23-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 23: Loud Noises and Hiccups</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby can hear external noises, like a loud dog bark or a car horn. You might also feel their tiny hiccups! The baby is the size of a large grapefruit.</p>
+                        <p><strong>Your Body This Week:</strong> You might feel Braxton Hicks contractions (practice contractions). These are usually painless and brief.</p>
+                        <p><strong>Your Baby's Journey:</strong> The lungs are developing blood vessels, preparing for breathing air.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Stay calm during Braxton Hicks contractions; they are normal. Rest, change your position, and drink water to ease them.</p>
+                        <p><strong>Emotional Check-in:</strong> Use music therapy! Play calming music for yourself and the baby.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Focus on fiber-rich snacks to prevent constipation, such as fresh fruits and vegetables.</p>
+                        <p><strong>Foods to Avoid:</strong> Excessively oily or deep-fried foods.</p>
+                        <p><strong>Exercise:</strong> Practice visualization and breathing techniques—this will be valuable practice for labor.</p>
+                    </div>
+                </div>
+
+                <!-- Week 24 Content -->
+                <div id="week-24-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 24: Growing Lungs</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> The air sacs in the baby's lungs are forming and producing surfactant, which helps the lungs inflate after birth. The baby is the size of an ear of corn.</p>
+                        <p><strong>Your Body This Week:</strong> You may feel clumsy due to your shifted center of gravity. Your skin might be itchy.</p>
+                        <p><strong>Your Baby's Journey:</strong> The baby's footprints and fingerprints are now fully formed.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Take baths with colloidal oatmeal or use unscented lotion to soothe itchy skin. Be careful moving around to avoid falls.</p>
+                        <p><strong>Emotional Check-in:</strong> Discuss your birth preferences with your partner. This helps alleviate anxiety later on.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Ensure plenty of water and electrolytes to prevent muscle cramps.</p>
+                        <p><strong>Foods to Avoid:</strong> Foods that are artificially sweetened.</p>
+                        <p><strong>Exercise:</strong> Keep up gentle activities. Focus on exercises that strengthen your arms for holding the baby.</p>
+                    </div>
+                </div>
+
+                <!-- Week 25 Content -->
+                <div id="week-25-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 25: Grabbing and Gripping</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is developing their sense of touch and can grab their own foot or the umbilical cord. The baby is the size of a large cabbage.</p>
+                        <p><strong>Your Body This Week:</strong> Your heartburn may intensify. Sleep might be more challenging.</p>
+                        <p><strong>Your Baby's Journey:</strong> More fat layers are developing, smoothing out the baby's skin. Hair continues to grow.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Sleep propped up slightly to reduce heartburn. Avoid eating large meals right before bed.</p>
+                        <p><strong>Emotional Check-in:</strong> You may start researching childcare or maternity leave options.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Healthy fats (avocado, nuts) and complex carbohydrates for sustained energy.</p>
+                        <p><strong>Foods to Avoid:</strong> Caffeine, especially in the afternoon.</p>
+                        <p><strong>Exercise:</strong> Practice lateral movements and gentle rotation to keep your hips flexible.</p>
+                    </div>
+                </div>
+
+                <!-- Week 26 Content -->
+                <div id="week-26-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 26: Practice Breathing</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> Your baby is inhaling and exhaling small amounts of amniotic fluid, practicing for life outside the womb. The baby is the size of a cauliflower.</p>
+                        <p><strong>Your Body This Week:</strong> Your ankles and feet may be swollen, especially at the end of the day.</p>
+                        <p><strong>Your Baby's Journey:</strong> The baby can now open their eyes. They are highly sensitive to sound and light.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Wear loose-fitting clothes and supportive shoes. Elevate your feet whenever sitting.</p>
+                        <p><strong>Emotional Check-in:</strong> You might be getting tired of being pregnant. Keep talking to your partner and focusing on the end goal.</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> Continue Iron and Vitamin C intake.</p>
+                        <p><strong>Foods to Avoid:</strong> Highly salty processed foods.</p>
+                        <p><strong>Exercise:</strong> Do gentle arm circles and neck stretches to relieve upper body tension.</p>
+                    </div>
+                </div>
+
+                <!-- Week 27 Content -->
+                <div id="week-27-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                    <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 27: Heading to the Third Trimester!</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p><strong>The Week in Focus:</strong> This is the last week of the second trimester! Your baby has an excellent chance of survival if born now. The baby is the size of a head of lettuce.</p>
+                        <p><strong>Your Body This Week:</strong> Your weight gain is accelerating. You may feel a few more Braxton Hicks contractions.</p>
+                        <p><strong>Your Baby's Journey:</strong> The brain is growing rapidly, creating billions of neurons. They are plumping up quickly.</p>
+                        <p><strong>Health & Wellness Tips:</strong> Start preparing for the third trimester: finalize your birth plan checklist and prepare the nursery.</p>
+                        <p><strong>Emotional Check-in:</strong> Take a moment to appreciate how far you've come. You are ready for the final stretch!</p>
+                        <hr class="my-4 border-gray-300">
+                        <p><strong>Foods to Eat:</strong> All nutrients are important: maintain high intake of protein, iron, and calcium.</p>
+                        <p><strong>Foods to Avoid:</strong> Any food that gives you bad heartburn.</p>
+                        <p><strong>Exercise:</strong> Focus on rest and short bursts of activity. Prioritize movements that relieve hip pressure.</p>
+                    </div>
+                </div>
+
+            </div> <!-- Close weekly-content-container-2 -->
+        </div> <!-- End of Trimester 2 Content -->
+                    <!-- 3rd Trimester Content (Weeks 28-40) -->
+                    <div id="trimester-content-3" class="trimester-content">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Third Trimester (Weeks 28-40)</h3>
+        
+                        <!-- Weekly Boxes -->
+                        <div class="flex flex-wrap justify-start gap-4 mb-10" id="weekly-buttons-3">
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="28">Week 28</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="29">Week 29</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="30">Week 30</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="31">Week 31</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="32">Week 32</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="33">Week 33</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="34">Week 34</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="35">Week 35</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="36">Week 36</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="37">Week 37</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="38">Week 38</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="39">Week 39</button>
+                            <button class="week-button unselected-week flex items-center justify-center w-24 h-24 text-lg font-semibold rounded-lg shadow-md transition-transform duration-200 transform hover:scale-105" data-week="40">Week 40</button>
+                        </div>
+        
+                        <!-- Weekly Content Container -->
+                        <div id="weekly-content-container-3">
+                    <!-- Week 28 Content -->
+                    <div id="week-28-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 28: Third Trimester Begins!</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Welcome to the third trimester! Your baby is gaining weight quickly and is likely starting to move into a head-down position. The baby is the size of a large eggplant.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel short of breath as the baby pushes up on your diaphragm. Your breasts may start leaking colostrum (early milk).</p>
+                            <p><strong>Your Baby's Journey:</strong> Rapid brain growth is occurring. The baby can blink, cough, and distinguish between your voice and your partner's.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Start wearing breast pads if needed. Practice deep, slow breathing to help with breathlessness.</p>
+                            <p><strong>Emotional Check-in:</strong> You may start feeling anxious about labor. Focus on positive affirmations and relaxation techniques.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Iron is critical now for both you and the baby's blood supply. Eat red meat, fortified cereals, and dark leafy greens.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid lying flat on your back, which can compress major blood vessels.</p>
+                            <p><strong>Exercise:</strong> Pelvic tilts (rocking back and forth while on your hands and knees) are great for strengthening your core and relieving back pressure.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 29 Content -->
+                    <div id="week-29-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 29: Final Growth Spurt</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby is putting on a lot of weight now as fat layers accumulate. The baby is the size of a large butternut squash.</p>
+                            <p><strong>Your Body This Week:</strong> Hemorrhoids may appear due to pressure from the baby and constipation. Swelling (edema) in the hands and feet is common.</p>
+                            <p><strong>Your Baby's Journey:</strong> Muscle tone is improving, leading to stronger kicks and movements.</p>
+                            <p><strong>Health & Wellness Tips:</strong> To ease hemorrhoids, increase fiber and fluid intake. Elevate your feet often to reduce swelling.</p>
+                            <p><strong>Emotional Check-in:</strong> You might have very vivid, strange dreams. This is normal and can be a way for your mind to process anxieties.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Continue high Fiber intake (whole fruits, vegetables, beans) to combat constipation.</p>
+                            <p><strong>Foods to Avoid:</strong> High-sodium foods, which worsen swelling.</p>
+                            <p><strong>Exercise:</strong> Gentle stretching and swimming are excellent low-impact exercises.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 30 Content -->
+                    <div id="week-30-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 30: Lung and Sight Maturity</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby's lungs are quickly maturing, and they are gaining more control over their own body temperature. The baby is the size of a cabbage.</p>
+                            <p><strong>Your Body This Week:</strong> Heartburn and indigestion may intensify as your stomach is compressed.</p>
+                            <p><strong>Your Baby's Journey:</strong> The baby's skin is getting smoother as more fat builds up. They can open their eyes and perceive light.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Sleep slightly propped up to help prevent heartburn. Ask your doctor about safe antacids.</p>
+                            <p><strong>Emotional Check-in:</strong> You may be feeling impatient. Focus on preparing the final details for the baby's arrival (the "nesting" instinct).</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Small, frequent meals are best. Choose lean protein and complex carbohydrates.</p>
+                            <p><strong>Foods to Avoid:</strong> Large meals, especially late at night. Caffeine and chocolate (which can worsen heartburn).</p>
+                            <p><strong>Exercise:</strong> Practice walking with proper posture—shoulders back, head up.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 31 Content -->
+                    <div id="week-31-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 31: Full Senses</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby can now fully hear sounds outside the womb and their vision is improving. The baby is the size of a coconut.</p>
+                            <p><strong>Your Body This Week:</strong> Backaches and hip pain are common. You might feel clumsy due to your shifted center of gravity.</p>
+                            <p><strong>Your Baby's Journey:</strong> They are growing rapidly in size and weight, taking up most of the available space in your uterus.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Apply a heat pack (not hot) to your lower back for relief. Wear supportive, low-heeled shoes.</p>
+                            <p><strong>Emotional Check-in:</strong> You may feel overwhelmed. Make a list of things you must do versus things you want to do, and prioritize rest.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Magnesium (bananas, nuts) helps with leg cramps and muscle aches.</p>
+                            <p><strong>Foods to Avoid:</strong> Sugary foods, which can cause blood sugar spikes and crashes, worsening fatigue.</p>
+                            <p><strong>Exercise:</strong> Water exercises are perfect for relieving joint stress.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 32 Content -->
+                    <div id="week-32-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 32: Practice Contractions</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby may begin dropping lower into your pelvis, a process called "lightening." The baby is the size of a jicama.</p>
+                            <p><strong>Your Body This Week:</strong> Braxton Hicks contractions (practice contractions) may become more noticeable. They are usually irregular and painless.</p>
+                            <p><strong>Your Baby's Journey:</strong> Fingernails and toenails are fully formed. The baby is starting to shed the lanugo hair.</p>
+                            <p><strong>Health & Wellness Tips:</strong> If you have Braxton Hicks, change your position or drink water—true labor contractions won't stop with activity.</p>
+                            <p><strong>Emotional Check-in:</strong> Start talking to your baby about what life will be like when they arrive. They recognize your voice!</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Continue Iron intake. Eat Vitamin K-rich foods (broccoli, spinach) for blood clotting health.</p>
+                            <p><strong>Foods to Avoid:</strong> Rich, heavy foods that are difficult to digest.</p>
+                            <p><strong>Exercise:</strong> Focus on rest. If exercising, keep it gentle and short (15-20 minutes).</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 33 Content -->
+                    <div id="week-33-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 33: Antibodies and Immunity</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby is receiving your antibodies through the placenta, boosting their immune system for life outside the womb. The baby is the size of a pineapple.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel increased pressure on your bladder and the urge to urinate frequently.</p>
+                            <p><strong>Your Baby's Journey:</strong> Their bones are hardening, but the skull bones remain soft and flexible for birth.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Do Kegel exercises regularly to strengthen your pelvic floor muscles.</p>
+                            <p><strong>Emotional Check-in:</strong> Finalize your baby registry and accept help from friends and family. This is not the time to be independent!</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Calcium and Vitamin D are crucial for hardening bones. Get sun exposure and consume dairy/fortified foods.</p>
+                            <p><strong>Foods to Avoid:</strong> Excessively salty foods that cause fluid retention.</p>
+                            <p><strong>Exercise:</strong> Practice breathing exercises and deep relaxation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 34 Content -->
+                    <div id="week-34-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 34: Kidney and Nail Growth</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby's kidneys are fully developed, and their fingernails are long enough to scratch themselves! The baby is the size of a cantaloupe.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel numbness or tingling in your hands or wrists (Carpal Tunnel Syndrome) due to swelling.</p>
+                            <p><strong>Your Baby's Journey:</strong> They are plumping up quickly, and the central nervous system is still maturing.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Rest your hands and try sleeping with wrist splints if recommended by your doctor.</p>
+                            <p><strong>Emotional Check-in:</strong> Start packing your hospital bag—even if it seems early, having it ready reduces stress.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Fluids are paramount to manage swelling. Drink buttermilk, coconut water, and plain water.</p>
+                            <p><strong>Foods to Avoid:</strong> Processed foods high in hidden sodium.</p>
+                            <p><strong>Exercise:</strong> Gentle leg stretches to prevent cramps.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 35 Content -->
+                    <div id="week-35-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 35: Tight Fit</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> It's getting crowded! The baby is so large they have less room to move, but their movements should still be strong. The baby is the size of a honeydew melon.</p>
+                            <p><strong>Your Body This Week:</strong> Sleep is challenging due to the bump size and discomfort. You may feel hip and pelvis pressure.</p>
+                            <p><strong>Your Baby's Journey:</strong> Almost all fat stores are complete, and they look like a newborn.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Sleep on your side with a pregnancy pillow. Limit fluid intake right before bed.</p>
+                            <p><strong>Emotional Check-in:</strong> Don't hesitate to vent your frustrations. Talk to your partner or use the MaatriSetu chatbot for support.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Vitamin B6 (whole grains, fish) can help with swelling and promote better sleep.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid sugary drinks and snacks that can interfere with sleep.</p>
+                            <p><strong>Exercise:</strong> Focus on rest, meditation, and short, very gentle walks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 36 Content -->
+                    <div id="week-36-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 36: Nearly Full Term</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby is now considered early term! They are continuing to gain weight rapidly. The baby is the size of a head of romaine lettuce.</p>
+                            <p><strong>Your Body This Week:</strong> You'll be having weekly doctor's appointments. Fatigue is very high.</p>
+                            <p><strong>Your Baby's Journey:</strong> The space in the uterus is snug; movements may feel like rolls and wiggles, not big kicks.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Get checked for Group B Strep (GBS) this week. Take a final hospital tour if available.</p>
+                            <p><strong>Emotional Check-in:</strong> Write down encouraging notes or mantras for yourself to read during labor.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Ensure maximum Protein intake to support the baby's final rapid growth phase.</p>
+                            <p><strong>Foods to Avoid:</strong> Anything that triggers discomfort or severe heartburn.</p>
+                            <p><strong>Exercise:</strong> Limit activity to essential movements and relaxation techniques.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 37 Content -->
+                    <div id="week-37-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 37: Full Term!</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Your baby is now considered full term and ready for birth at any time! The baby is the size of a bunch of Swiss chard.</p>
+                            <p><strong>Your Body This Week:</strong> Your cervix may begin effacing (thinning) and dilating (opening). You may see the "bloody show" (loss of the mucus plug).</p>
+                            <p><strong>Your Baby's Journey:</strong> The baby is ready to meet the world. Their immune system is almost fully supported by your antibodies.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Review your birth plan with your partner and doctor. Prepare for labor.</p>
+                            <p><strong>Emotional Check-in:</strong> Practice your labor breathing techniques. Distract yourself with movies or hobbies to manage anxiety.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Continue a balanced diet. Many traditional Indian remedies suggest natural ghee and dairy (laddus) for strength, but keep portions moderate.</p>
+                            <p><strong>Foods to Avoid:</strong> Nothing new! Stick to foods you know and trust.</p>
+                            <p><strong>Exercise:</strong> Gentle bouncing on an exercise ball can help the baby descend into the pelvis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 38 Content -->
+                    <div id="week-38-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 38: Just Waiting</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> The baby's movements are monitored closely. They are putting the final touches on their survival skills. The baby is the size of a pumpkin.</p>
+                            <p><strong>Your Body This Week:</strong> You might feel stronger contractions, but they are still Braxton Hicks. Fatigue is intense.</p>
+                            <p><strong>Your Baby's Journey:</strong> They are gaining fat everywhere, including in the hands and feet.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Stay calm and connected to your doctor. Know the signs of true labor.</p>
+                            <p><strong>Emotional Check-in:</strong> Use this time for final bonding moments with your partner before the baby arrives.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Nutrient-dense foods for sustained energy.</p>
+                            <p><strong>Foods to Avoid:</strong> Avoid heavy physical labor or strenuous activity.</p>
+                            <p><strong>Exercise:</strong> Rest. Conserve your energy for labor.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 39 Content -->
+                    <div id="week-39-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 39: Almost There</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> Birth could happen any moment! The baby's head should be fully engaged in the pelvis. The baby is the size of a small watermelon.</p>
+                            <p><strong>Your Body This Week:</strong> You may feel a nesting urge to clean and organize.</p>
+                            <p><strong>Your Baby's Journey:</strong> All systems are ready. They are simply perfecting their movements and gaining more weight.</p>
+                            <p><strong>Health & Wellness Tips:</strong> Relax and let the anticipation build. Take baths and prioritize rest.</p>
+                            <p><strong>Emotional Check-in:</strong> Trust your body and your baby. You are ready.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Eat regularly to keep your energy up for labor.</p>
+                            <p><strong>Foods to Avoid:</strong> Nothing new.</p>
+                            <p><strong>Exercise:</strong> Gentle walking is fine, but mainly focus on rest.</p>
+                        </div>
+                    </div>
+
+                    <!-- Week 40 Content -->
+                    <div id="week-40-content" class="weekly-content bg-pink-light p-6 md:p-10 rounded-lg shadow-lg">
+                        <h3 class="text-xl md:text-2xl font-semibold text-purple-main mb-4">Week 40: Due Date!</h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p><strong>The Week in Focus:</strong> You made it to your due date! Only 5% of babies are born on their actual due date, so stay patient. The baby is the size of a large jackfruit.</p>
+                            <p><strong>Your Body This Week:</strong> Your water may break, or your contractions may become regular and intense.</p>
+                            <p><strong>Your Baby's Journey:</strong> They are waiting for their cue to arrive!</p>
+                            <p><strong>Health & Wellness Tips:</strong> Continue monitoring baby movements. Walk gently to encourage labor if advised by your doctor.</p>
+                            <p><strong>Emotional Check-in:</strong> You may be tired of waiting, but know that every day they are inside is beneficial.</p>
+                            <hr class="my-4 border-gray-300">
+                            <p><strong>Foods to Eat:</strong> Everything you need to keep your strength up.</p>
+                            <p><strong>Foods to Avoid:</strong> Any stress or guilt about the timing.</p>
+                            <p><strong>Exercise:</strong> Rest, rest, rest.</p>
+                        </div>
+                    </div>
+                        </div>
+        
+                    </div> <!-- End of Trimester 3 Content -->
+
+    </div> <!-- End of main container -->
+
+    <script>
+        const trimesterButtons = document.querySelectorAll('.trimester-button');
+        const trimesterContents = document.querySelectorAll('.trimester-content');
+        const weekButtons = document.querySelectorAll('.week-button');
+        const weeklyContents = document.querySelectorAll('.weekly-content');
+        const trimesterDetailsContainer = document.getElementById('trimester-details-container');
+        
+        // --- Core Visibility Functions ---
+
+        // Function to hide all trimester content sections
+        const hideAllTrimesterContent = () => {
+            trimesterContents.forEach(content => {
+                content.style.display = 'none';
+            });
+        };
+
+        // Function to deactivate all trimester buttons
+        const deactivateAllTrimesterButtons = () => {
+            trimesterButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+        };
+
+        // Function to hide all individual weekly content divs
+        const hideAllWeeklyContent = () => {
+            weeklyContents.forEach(content => {
+                content.style.display = 'none';
+            });
+        };
+
+        // Function to deactivate all week buttons
+        const deactivateAllWeekButtons = () => {
+            weekButtons.forEach(button => {
+                button.classList.remove('selected-week');
+                button.classList.add('unselected-week');
+            });
+        };
+        
+        // --- Trimester Selection Logic ---
+
+        const selectTrimester = (trimesterNumber) => {
+            const selectedContent = document.getElementById(`trimester-content-${trimesterNumber}`);
+            const selectedButton = document.querySelector(`.trimester-button[data-trimester="${trimesterNumber}"]`);
+
+            // 1. Hide/Deactivate everything
+            hideAllTrimesterContent();
+            deactivateAllTrimesterButtons();
+            
+            // 2. Show selected Trimester content and highlight button
+            if (selectedContent && selectedButton) {
+                // Show the main details container
+                trimesterDetailsContainer.style.display = 'block'; 
+                
+                selectedContent.style.display = 'block';
+                selectedButton.classList.add('active');
+            } else {
+                // If selection is invalid or none, hide the main details container
+                trimesterDetailsContainer.style.display = 'none'; 
+            }
+
+            // 3. Special handling for 1st Trimester to show Week 1 content by default
+            if (trimesterNumber === '1') {
+                // Find and click the Week 1 button programmatically
+                const initialWeekButton = document.querySelector('.week-button[data-week="1"]');
+                if (initialWeekButton) {
+                    initialWeekButton.click();
+                }
+            } else {
+                // Hide any currently visible weekly content if switching to a new trimester
+                hideAllWeeklyContent();
+                deactivateAllWeekButtons();
+            }
+        };
+
+        // Add event listener to each Trimester button
+        trimesterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const trimesterNumber = button.getAttribute('data-trimester');
+                selectTrimester(trimesterNumber);
+            });
+        });
+
+        // --- Weekly Selection Logic (Preserved) ---
+        
+        // Add event listener to each Week button
+        weekButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const weekNumber = button.getAttribute('data-week');
+                const selectedContent = document.getElementById(`week-${weekNumber}-content`);
+
+                // 1. Hide all weekly content and deactivate all buttons
+                hideAllWeeklyContent();
+                deactivateAllWeekButtons();
+
+                // 2. Show the selected content and highlight the button
+                if (selectedContent) {
+                    selectedContent.style.display = 'block';
+                    button.classList.add('selected-week');
+                    button.classList.remove('unselected-week');
+                }
+            });
+        });
+
+        // --- Initial Load ---
+
+        // On page load, DO NOT automatically select a trimester. 
+        // We only hide the details container, leaving only the header, title, and buttons visible.
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide the details container initially
+            trimesterDetailsContainer.style.display = 'none'; 
+        });
+    </script>
+
+</body>
+</html>
+
+            
