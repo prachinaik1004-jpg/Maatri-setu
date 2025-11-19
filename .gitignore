@@ -1,4 +1,6 @@
-# --- Security & Project Specific Ignores (From Local) ---
+# ----------------------------------------------------------------------
+# --- Security & Project Specific Ignores (Your Custom Rules) ---
+# ----------------------------------------------------------------------
 
 # Environment variables - NEVER commit these files
 .env
@@ -9,6 +11,7 @@
 
 # API keys and sensitive configuration
 api_keys.txt
+api_config.php  # <-- NEW: Your specific sensitive configuration file
 config.local.php
 test_api.php
 *_test.php
@@ -27,7 +30,9 @@ temp/
 *.log
 logs/
 
-# --- Standard Node/Web Ignores (From Remote) ---
+# ----------------------------------------------------------------------
+# --- Standard Node/Web Ignores (Framework/Tooling Rules) ---
+# ----------------------------------------------------------------------
 
 # Node/npm/Yarn
 npm-debug.log*
