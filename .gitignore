@@ -1,7 +1,11 @@
+# --- Security & Project Specific Ignores (From Local) ---
+
 # Environment variables - NEVER commit these files
 .env
 .env.local
 .env.production
+.env.*
+!.env.example # Keep the example file
 
 # API keys and sensitive configuration
 api_keys.txt
@@ -9,20 +13,78 @@ config.local.php
 test_api.php
 *_test.php
 
-# System files
+# System files & IDE files (From Local)
 .DS_Store
 Thumbs.db
-
-# IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Logs
+# Temporary files & Logs (From Local & Remote)
+tmp/
+temp/
 *.log
 logs/
 
-# Temporary files
-tmp/
-temp/
+# --- Standard Node/Web Ignores (From Remote) ---
+
+# Node/npm/Yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.node_repl_history
+.yarn-integrity
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Build and Cache Directories
+coverage
+.nyc_output
+.grunt
+build/Release
+.cache
+.parcel-cache
+.next
+out
+.nuxt
+dist
+.cache/ # Gatsby
+.temp
+.docusaurus
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Output of 'npm pack'
+*.tgz
+
+# Optional cache files
+.eslintcache
+.stylelintcache
+
+# Other Dev Tooling
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
+.tern-port
+.vscode-test
